@@ -1,5 +1,5 @@
 {
-  "name": "@fiftyone/doom",
+  "name": "@Burhan-Q/doom",
   "version": "1.0.0",
   "description": "Play original Doom shareware inside FiftyOne via js-dos WebAssembly",
   "main": "dist/index.umd.js",

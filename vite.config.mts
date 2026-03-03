@@ -45,7 +45,7 @@ export default defineConfig({
     minify: true,
     lib: {
       entry: resolve(__dirname, "src/index.tsx"),
-      name: "@fiftyone/doom",
+      name: "@Burhan-Q/doom",
       fileName: (format) => `index.${format}.js`,
       formats: ["umd"],
     },
