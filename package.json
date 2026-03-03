@@ -1,0 +1,24 @@
+{
+  "name": "@fiftyone/doom",
+  "version": "1.0.0",
+  "description": "Play original Doom shareware inside FiftyOne via js-dos WebAssembly",
+  "main": "dist/index.umd.js",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch"
+  },
+  "peerDependencies": {
+    "react": "*",
+    "react-dom": "*",
+    "recoil": "*",
+    "@fiftyone/plugins": "*",
+    "@fiftyone/operators": "*",
+    "@fiftyone/state": "*",
+    "@fiftyone/components": "*"
+  },
+  "devDependencies": {
+    "@types/react": "^18.2.0",
+    "typescript": "^5.0.0",
+    "vite": "^5.0.0"
+  }
+}
