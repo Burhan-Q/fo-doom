@@ -1,7 +1,7 @@
 {
   "name": "@Burhan-Q/doom",
-  "version": "1.0.0",
-  "description": "Play original Doom shareware inside FiftyOne via js-dos WebAssembly",
+  "version": "0.1.0",
+  "description": "Play original Doom shareware inside FiftyOne via Dwasm (PrBoom+ WASM)",
   "main": "dist/index.umd.js",
   "scripts": {
     "build": "vite build",
