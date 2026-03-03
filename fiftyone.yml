@@ -1,0 +1,10 @@
+name: "@fiftyone/doom"
+type: plugin
+author: "Community"
+version: 2.0.0
+license: MIT
+description: "Play the original Doom shareware (1993) inside FiftyOne using WebAssembly — powered by Dwasm (PrBoom+)."
+fiftyone:
+  version: ">=0.22"
+operators:
+  - launch_doom
