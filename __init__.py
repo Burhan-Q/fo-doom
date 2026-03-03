@@ -16,7 +16,6 @@ class LaunchDoom(foo.Operator):
     def resolve_input(self, ctx):
         inputs = types.Object()
         inputs.md(
-            "info",
             "## DOOM (1993 Shareware)\n\n"
             "Launch the original Doom shareware running locally in your "
             "browser via WebAssembly.\n\n"
