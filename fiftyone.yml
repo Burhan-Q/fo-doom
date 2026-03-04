@@ -2,8 +2,8 @@ name: "@Burhan-Q/doom"
 type: plugin
 author: "Burhan Qaddoumi"
 version: 0.1.0
-license: MIT
-description: "Play the original Doom shareware (1993) inside FiftyOne using WebAssembly — powered by Dwasm (PrBoom+)."
+license: GPL-2.0
+description: "Play the original DOOM game inside FiftyOne using WebAssembly — powered by Dwasm (PrBoom+)."
 fiftyone:
   version: ">=1.13.0"
 operators:
