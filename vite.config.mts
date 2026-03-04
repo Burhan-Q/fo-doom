@@ -35,7 +35,7 @@ const globals = {
 };
 
 export default defineConfig({
-  mode: "development",
+  mode: "production",
   esbuild: {
     jsx: "transform",
     jsxFactory: "React.createElement",
@@ -55,7 +55,7 @@ export default defineConfig({
     },
   },
   define: {
-    "process.env.NODE_ENV": '"development"',
+    "process.env.NODE_ENV": '"production"',
   },
   optimizeDeps: {
     exclude: ["react", "react-dom"],
