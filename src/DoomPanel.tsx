@@ -46,7 +46,7 @@ async function setCachedWad(name: string, data: ArrayBuffer): Promise<void> {
   });
 }
 
-async function clearCachedWad(): Promise<void> {
+export async function clearCachedWad(): Promise<void> {
   const db = await openDB();
   return new Promise((resolve, reject) => {
     const tx = db.transaction(STORE_NAME, "readwrite");
@@ -112,7 +112,7 @@ export function DoomPanel() {
 
     window.addEventListener("message", handler);
     return () => window.removeEventListener("message", handler);
-  }, [state]);
+  }, [state, wadName]);
 
   const handleFileSelect = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -144,7 +144,11 @@ export function DoomPanel() {
   }, []);
 
   const handleClearCache = useCallback(async () => {
-    await clearCachedWad();
+    try {
+      await clearCachedWad();
+    } catch {
+      // IndexedDB failure is non-fatal; proceed with clearing local state
+    }
     setHasCached(false);
     wadBuffer.current = null;
     setWadName("");
@@ -320,9 +324,26 @@ export function DoomPanel() {
         <span><b style={{ color: "#aaa" }}>Map:</b> Tab</span>
         <span><b style={{ color: "#aaa" }}>Menu:</b> Esc</span>
         {state === "playing" && (
-          <span style={{ marginLeft: "auto", color: "#555" }}>
-            Click game area to capture keyboard &amp; mouse
-          </span>
+          <>
+            <span style={{ marginLeft: "auto", color: "#555" }}>
+              Click game area to capture keyboard &amp; mouse
+            </span>
+            <button
+              onClick={handleClearCache}
+              style={{
+                background: "none",
+                border: "none",
+                color: "#555",
+                fontSize: 11,
+                cursor: "pointer",
+                fontFamily: "monospace",
+                textDecoration: "underline",
+                padding: "0 0 0 8px",
+              }}
+            >
+              Clear WAD
+            </button>
+          </>
         )}
       </div>
     </div>
