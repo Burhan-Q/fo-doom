@@ -2,5 +2,7 @@
 .doc/
 __pycache__/
 *.zip
+*.wad
+*.WAD
 node_modules/
 .ruff_cache/
