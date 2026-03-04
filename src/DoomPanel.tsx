@@ -98,7 +98,7 @@ export function DoomPanel() {
       if (event.data.type === "dwasm-ready" && wadBuffer.current) {
         const data = wadBuffer.current.slice(0); // clone for transfer
         iframeRef.current?.contentWindow?.postMessage(
-          { type: "load-wad", data },
+          { type: "load-wad", data, name: wadName },
           "*",
           [data]
         );
