@@ -1,6 +1,6 @@
 # DOOM for FiftyOne
 
-Play the original **DOOM** (1993 shareware) inside a
+Play **DOOM** inside a
 [FiftyOne](https://docs.voxel51.com/) panel — right in your browser, powered
 by WebAssembly.
 
@@ -9,20 +9,33 @@ by WebAssembly.
 ## Overview
 
 This is a [FiftyOne plugin](https://docs.voxel51.com/plugins/index.html) that
-embeds the classic id Software DOOM shareware as a playable panel inside the
+embeds the DOOM engine as a playable panel inside the
 [FiftyOne App](https://docs.voxel51.com/user_guide/app.html). The game runs
 entirely locally in your browser — no remote servers, no network requests.
 
-The DOOM engine is [Dwasm](https://github.com/GMH-Code/Dwasm), a WebAssembly
-port of [PrBoom+](https://prboom-plus.sourceforge.net/) compiled with
+The engine is [Dwasm](https://github.com/GMH-Code/Dwasm), a WebAssembly port
+of [PrBoom+](https://prboom-plus.sourceforge.net/) compiled with
 [Emscripten](https://emscripten.org/). It provides native Web Audio output for
 full sound support (music and sound effects).
+
+**No WAD file is bundled with this plugin.** You must provide your own WAD file
+when launching the game. The WAD is cached in your browser after the first
+upload, so you only need to select it once.
+
+### Compatible WAD files
+
+- **DOOM1.WAD** — Doom shareware (freely distributable)
+- **DOOM.WAD** — Doom registered (full game)
+- **DOOM2.WAD** — Doom II
+- **[FreeDoom](https://freedoom.github.io/)** — Free, open-source WADs
+  compatible with the Doom engine
 
 ## Requirements
 
 - [FiftyOne](https://github.com/voxel51/fiftyone) >= 1.13.0
   ([install](https://docs.voxel51.com/getting_started/install.html))
 - A modern browser (tested on Firefox and Chrome)
+- A compatible WAD file (see above)
 
 ## Installation
 
@@ -49,7 +62,13 @@ for more details on managing plugins.
 1. Launch the [FiftyOne App](https://docs.voxel51.com/user_guide/app.html)
 2. Open the command palette (press `` ` `` or click the search icon)
 3. Search for **"Play Doom"** and execute it
-4. The DOOM panel opens — click the game area to capture keyboard and mouse
+4. The DOOM panel opens with a WAD file selection screen
+5. Click **SELECT WAD FILE** and choose your WAD
+6. The game loads and starts automatically
+
+Your WAD file is cached in the browser (IndexedDB). On subsequent launches, the
+game loads automatically from the cache — no need to re-select the file. Use
+the "Clear cached WAD" link to switch to a different WAD.
 
 ## Controls
 
@@ -72,8 +91,9 @@ The plugin registers a FiftyOne
 [operator](https://docs.voxel51.com/plugins/developing_plugins.html#operators)
 ("Play Doom") and a
 [panel](https://docs.voxel51.com/plugins/developing_plugins.html#panels)
-component. The panel renders the Dwasm game engine in an iframe, which loads
-the WASM binary and the embedded Doom1 shareware WAD.
+component. The panel provides a WAD upload interface, then loads the Dwasm
+engine in an iframe and sends the WAD data via `postMessage`. The WAD is cached
+in IndexedDB for instant subsequent loads.
 
 ### Plugin Structure
 
@@ -83,14 +103,14 @@ doom/
   fiftyone.yml         # Plugin manifest
   src/
     index.tsx          # Registers the panel component with FiftyOne
-    DoomPanel.tsx      # React component — iframe + controls bar
+    DoomPanel.tsx      # React component — WAD upload, iframe, controls bar
   dist/
     index.umd.js       # Built JS bundle (loaded by FiftyOne at runtime)
   dwasm/
-    index.html         # Dwasm HTML shell
+    index.html         # Dwasm HTML shell (with postMessage WAD loading)
     index.js           # Dwasm JS runtime
     index.wasm         # PrBoom+ WASM binary
-    index.data         # Doom1 shareware WAD (embedded)
+    index.data         # Engine assets (prboomx.wad + default config)
   package.json         # Build toolchain config
   vite.config.mts      # Vite build config (UMD output, FiftyOne externals)
 ```
@@ -120,6 +140,6 @@ build instructions.
 
 ## License
 
-This plugin is MIT licensed. DOOM shareware is freely distributable. See the
+This plugin is MIT licensed. See the
 [Dwasm license](https://github.com/GMH-Code/Dwasm/blob/master/LICENSE) for
 PrBoom+ licensing details.
