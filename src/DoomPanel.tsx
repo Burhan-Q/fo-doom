@@ -1,5 +1,20 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
+// -- Plugin base URL (captured at module scope during script loading) --
+
+const _scriptSrc = (document.currentScript as HTMLScriptElement | null)?.src ?? "";
+
+const PLUGIN_BASE = (() => {
+  if (_scriptSrc) {
+    try {
+      // Bundle loaded from e.g. /plugins/@Org/my-plugin/dist/index.umd.js
+      // Strip /dist/<filename> to get the plugin root path
+      return new URL(_scriptSrc).pathname.replace(/\/dist\/.*$/, "");
+    } catch {}
+  }
+  return "";
+})();
+
 // -- IndexedDB helpers --
 
 const DB_NAME = "dwasm-wad-cache";
@@ -92,6 +107,15 @@ export function DoomPanel() {
   useEffect(() => {
     if (state !== "loading") return;
 
+    const timeout = setTimeout(() => {
+      clearCachedWad().catch(() => {});
+      setHasCached(false);
+      wadBuffer.current = null;
+      setWadName("");
+      setError("Engine failed to start — check browser console for details");
+      setState("select-wad");
+    }, 30_000);
+
     const handler = (event: MessageEvent) => {
       if (!event.data || typeof event.data.type !== "string") return;
 
@@ -103,15 +127,20 @@ export function DoomPanel() {
           [data]
         );
       } else if (event.data.type === "dwasm-started") {
+        clearTimeout(timeout);
         setState("playing");
       } else if (event.data.type === "dwasm-error") {
+        clearTimeout(timeout);
         setError(event.data.message || "Unknown engine error");
         setState("select-wad");
       }
     };
 
     window.addEventListener("message", handler);
-    return () => window.removeEventListener("message", handler);
+    return () => {
+      window.removeEventListener("message", handler);
+      clearTimeout(timeout);
+    };
   }, [state, wadName]);
 
   const handleFileSelect = useCallback(async (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -259,7 +288,7 @@ export function DoomPanel() {
         <div style={{ flex: 1, position: "relative" }}>
           <iframe
             ref={iframeRef}
-            src="/plugins/doom/dwasm/index.html"
+            src={`${PLUGIN_BASE}/dwasm/index.html`}
             allow="autoplay; pointer-lock; fullscreen"
             style={{
               width: "100%",
@@ -296,6 +325,21 @@ export function DoomPanel() {
                 }}
               />
               <style>{`@keyframes spin { to { transform: rotate(360deg) } }`}</style>
+              <button
+                onClick={handleClearCache}
+                style={{
+                  marginTop: 8,
+                  background: "none",
+                  border: "none",
+                  color: "#888",
+                  fontSize: 13,
+                  cursor: "pointer",
+                  fontFamily: "'Courier New', monospace",
+                  textDecoration: "underline",
+                }}
+              >
+                Cancel
+              </button>
             </div>
           )}
         </div>
