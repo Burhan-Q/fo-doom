@@ -9,10 +9,10 @@ Play **DOOM** inside a
 by WebAssembly.
 
 <p align="center">
-  <img src=./assets/fo-doom-run.webp alt="FiftyOne Doom" />
+  <img src="./assets/fo-doom-run.webp" alt="FiftyOne Doom" />
 </p>
 
-## ![Overview](/assets/overview.png)
+## ![Overview](./assets/overview.png)
 
 This is a free and non-commercial [FiftyOne plugin](https://docs.voxel51.com/plugins/index.html) that
 embeds the DOOM engine as a playable panel inside the
